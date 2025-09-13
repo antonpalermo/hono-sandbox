@@ -1,13 +1,7 @@
 import debug from "debug";
+import app from "@/app";
 
-import { Hono } from "hono";
-
-export const app = new Hono().basePath("/api");
 const log = debug("api");
-
-app.get("/", (c) => {
-  return c.text("sample");
-});
 
 Bun.serve({
   fetch: app.fetch,

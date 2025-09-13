@@ -1,10 +1,9 @@
-import debug from "debug";
-import app from "@/app";
+import { Hono } from 'hono'
 
-const log = debug("api");
+const app = new Hono()
 
-Bun.serve({
-  fetch: app.fetch,
-});
+app.get('/', (c) => {
+  return c.text('Hello Hono!')
+})
 
-log(`server started on http://localhost:3000`);
+export default app

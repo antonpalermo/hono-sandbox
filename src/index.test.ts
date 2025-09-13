@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { app } from "./index";
+import app from "@/app";
 
 describe("server", () => {
   it("should run with flying clours", async () => {

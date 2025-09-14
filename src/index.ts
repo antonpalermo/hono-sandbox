@@ -1,9 +1,22 @@
-import { Hono } from 'hono'
+import { Hono } from "hono";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
 
-const app = new Hono()
+import { transactionsTable } from "./database/schema";
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
+export type Bindings = {
+  DATABASE_URL: string;
+};
 
-export default app
+const app = new Hono<{ Bindings: Bindings }>();
+
+app.get("/", async (c) => {
+  const sql = neon(c.env.DATABASE_URL);
+  const db = drizzle({ client: sql });
+
+  const result = await db.select().from(transactionsTable);
+
+  return c.json(result);
+});
+
+export default app;
